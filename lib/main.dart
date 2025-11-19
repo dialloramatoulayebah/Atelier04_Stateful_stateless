@@ -26,29 +26,31 @@ class _MyWidgetState extends State<MyWidget> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        compteur++;
-                      });
-                    },
-                    child: Text("+"),
-                  ),
-                  ElevatedButton(
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur--;
                       });
                     },
-                    child: Text("-"),
+                    icon: const Icon(
+                      Icons.remove,
+                    ), // use Icons.remove (IconData), not the Icon type
                   ),
-                  ElevatedButton(
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur = 0;
                       });
                     },
-                    child: Text("Réinitialiser"),
+                    icon: Icon(Icons.refresh),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur++;
+                      });
+                    },
+                    icon: Icon(Icons.add),
                   ),
                 ],
               ),
